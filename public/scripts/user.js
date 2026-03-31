@@ -674,16 +674,18 @@ async function openUserProfile() {
     await getCurrentUser();
     const template = $(await renderTemplateAsync('userProfile'));
     template.find('.userName').text(currentUser.name);
+    template.find('.userDisplayName').text(currentUser.name);
     template.find('.userHandle').text(currentUser.handle);
     template.find('.avatar img').attr('src', currentUser.avatar);
     template.find('.userRole').text(currentUser.admin ? 'Admin' : 'User');
-    template.find('.userCreated').text(new Date(currentUser.created).toLocaleString());
+    template.find('.userCreated').text(currentUser.created ? new Date(currentUser.created).toLocaleString() : '—');
     template.find('.hasPassword').toggle(currentUser.password);
     template.find('.noPassword').toggle(!currentUser.password);
     template.find('.userSettingsSnapshotsButton').on('click', () => viewSettingsSnapshots());
     template.find('.userChangeNameButton').on('click', async () => changeName(currentUser.handle, currentUser.name, async () => {
         await getCurrentUser();
         template.find('.userName').text(currentUser.name);
+        template.find('.userDisplayName').text(currentUser.name);
     }));
     template.find('.userChangePasswordButton').on('click', () => changePassword(currentUser.handle, async () => {
         await getCurrentUser();
